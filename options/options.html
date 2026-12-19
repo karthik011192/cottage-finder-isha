@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cottage Finder (Unofficial) preferences</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header class="mast">
+        <img src="../icons/icon48.png" width="48" height="48" alt="">
+        <div>
+          <p class="eyebrow">Isha Yoga Center, Coimbatore</p>
+          <h1>Stay preferences</h1>
+          <p class="lede">Saved only in this browser with chrome.storage.local. Nothing in this form is sent anywhere by the extension.</p>
+        </div>
+      </header>
+
+      <form id="prefs">
+        <section class="card" aria-labelledby="stay-heading">
+          <h2 id="stay-heading">Dates and party</h2>
+          <p class="help">Check-in times are the three slots on cottage.isha.in. Checkout time follows the slot you pick. The site allows at most 10 nights.</p>
+          <div class="modes">
+            <label class="check">
+              <input id="modeExact" type="radio" name="searchMode" value="exact" checked>
+              Exact dates
+            </label>
+            <label class="check">
+              <input id="modeWindow" type="radio" name="searchMode" value="window">
+              Any dates in a window
+            </label>
+          </div>
+          <div id="exact-dates" class="grid">
+            <label>
+              Check-in
+              <input id="checkInDate" name="checkInDate" type="date">
+            </label>
+            <label>
+              Check-out
+              <input id="checkOutDate" name="checkOutDate" type="date">
+            </label>
+          </div>
+          <div id="window-dates" class="grid" hidden>
+            <label>
+              Window starts
+              <input id="windowStart" name="windowStart" type="date">
+            </label>
+            <label>
+              Days in the window
+              <input id="windowDays" name="windowDays" type="number" min="1" max="31" step="1" value="15" inputmode="numeric">
+            </label>
+            <label>
+              Nights
+              <input id="stayNights" name="stayNights" type="number" min="1" max="10" step="1" value="1" inputmode="numeric">
+            </label>
+          </div>
+          <p id="window-help" class="help" hidden>Each check asks the booking page’s calendar once for this whole window, then confirms the first open day at your check-in time. Turn on “Any cottage is fine” to accept whatever is open.</p>
+          <div class="grid">
+            <label>
+              Check-in time
+              <select id="checkInTime" name="checkInTime"></select>
+            </label>
+            <label>
+              Adults
+              <input id="adults" name="adults" type="number" min="1" max="8" step="1" inputmode="numeric">
+            </label>
+            <label>
+              Children (0–10)
+              <input id="children" name="children" type="number" min="0" max="10" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <div class="inline">
+            <label class="check">
+              <input id="extendCheckout" type="checkbox">
+              Extend checkout
+            </label>
+            <label>
+              Extended checkout
+              <select id="lateCheckoutHour"></select>
+            </label>
+          </div>
+          <p id="stay-summary" class="summary"></p>
+        </section>
+
+        <section class="card" aria-labelledby="room-heading">
+          <h2 id="room-heading">Accommodation priority</h2>
+          <p id="room-help" class="help">Tick the cottages you will take, then move the best choice to the top. The watcher uses this order. Rate plans are the ones listed on the booking page on 8 Dec 2026.</p>
+          <label class="check">
+            <input id="anyRoom" type="checkbox">
+            Any cottage is fine
+          </label>
+          <ul id="room-list" class="room-list"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="guest-heading">
+          <h2 id="guest-heading">Guest details</h2>
+          <p class="help">Used only when you press Fill form. The public booking page asks for dates, a room, and adult and child counts before login. Name, age, gender, phone, email, and ID are filled if matching fields are on the page after you sign in. The ID photo is never stored or attached.</p>
+          <div id="guest-list"></div>
+          <button id="add-guest" class="ghost" type="button">Add another guest</button>
+        </section>
+
+        <section class="card" aria-labelledby="watch-heading">
+          <h2 id="watch-heading">Availability watcher</h2>
+          <p class="help">While watching, the extension opens or refreshes the official booking page and presses that page’s own Check Availability button. It will not check more often than every 2 minutes.</p>
+          <div class="grid slim">
+            <label>
+              Minutes between checks
+              <input id="watchInterval" type="number" min="5" max="30" step="1" inputmode="numeric">
+            </label>
+            <label class="check stand">
+              <input id="soundEnabled" type="checkbox">
+              Play a sound when a choice becomes available
+            </label>
+          </div>
+        </section>
+
+        <div class="savebar">
+          <button id="save" type="submit">Save preferences</button>
+          <p id="save-status" role="status"></p>
+        </div>
+        <div id="form-alerts" class="alerts" role="status"></div>
+      </form>
+
+      <footer>
+        <p>Cottages on the official site are for people taking part in activities at the Isha Yoga Center, not for a casual hotel stay. You sign in and pay yourself. This helper stops before those steps.</p>
+      </footer>
+    </main>
+    <script src="../config/site-config.js"></script>
+    <script src="../lib/stay-logic.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

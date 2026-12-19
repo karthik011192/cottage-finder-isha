@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f1e8;
+  --ink: #241c16;
+  --muted: #6f6258;
+  --line: #e4d8c8;
+  --accent: #7c3f28;
+  --good: #1d5c3d;
+  --bad: #8d2c2c;
+  --warn: #8a4b12;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 360px;
+  padding: 14px 14px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.45 "Avenir Next", "Segoe UI", sans-serif;
+}
+
+header { display: flex; gap: 10px; align-items: center; }
+
+header img { border-radius: 8px; background: #fff; }
+
+h1 {
+  margin: 0;
+  font: 600 18px/1.2 Palatino, Georgia, serif;
+}
+
+#watch-state { margin: 2px 0 0; color: var(--muted); }
+
+#last-checked, #note { color: var(--muted); margin: 10px 0 0; }
+
+#last-result {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+#last-result[data-status="available"] { color: var(--good); border-color: #b7d7c6; }
+#last-result[data-status="unavailable"] { color: var(--warn); }
+#last-result[data-status="error"] { color: var(--bad); }
+
+.actions, .links { display: flex; gap: 8px; margin-top: 12px; }
+
+.actions button, .links button {
+  font: inherit;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff8f3;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.actions button { flex: 1; }
+
+button.quiet, button.text {
+  background: transparent;
+  color: var(--accent);
+}
+
+button.text { border: 0; padding: 4px 0; }
+
+button:disabled { opacity: 0.45; cursor: default; }

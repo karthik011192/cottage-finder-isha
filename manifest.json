@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Cottage Finder for Isha Yoga Center (Unofficial)",
+  "short_name": "Cottage Finder (Unofficial)",
+  "version": "1.1.0",
+  "description": "Unofficial, not affiliated with Isha Foundation. Alerts you when a cottage at Isha Yoga Center opens; fills your details on click.",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Cottage Finder (Unofficial)",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://cottage.isha.in/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://cottage.isha.in/*"
+      ],
+      "js": [
+        "config/site-config.js",
+        "lib/stay-logic.js",
+        "content/banner.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

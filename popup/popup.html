@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cottage Finder (Unofficial)</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon32.png" width="28" height="28" alt="">
+      <div>
+        <h1>Cottage Finder <span style="font-weight:400;font-size:11px;opacity:.7">unofficial</span></h1>
+        <p id="watch-state">Loading</p>
+      </div>
+    </header>
+    <p id="last-checked"></p>
+    <p id="last-result" data-status="idle">Not checked yet.</p>
+    <p id="note"></p>
+    <div class="actions">
+      <button id="fill" type="button">Fill form</button>
+      <button id="start" type="button">Start watching</button>
+      <button id="stop" class="quiet" type="button">Stop</button>
+    </div>
+    <div class="links">
+      <button id="options" class="text" type="button">Preferences</button>
+      <button id="open-site" class="text" type="button">Open booking page</button>
+    </div>
+    <script src="../config/site-config.js"></script>
+    <script src="../lib/stay-logic.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
