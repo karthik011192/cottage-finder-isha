@@ -40,3 +40,7 @@ Sign in, read or fill password, OTP, card, UPI or bank fields, open the payment 
 ## Removing your data
 
 Clear the guests in preferences, or remove the extension. Chrome deletes everything it stored.
+
+## Contact
+
+Open an issue at https://github.com/karthik011192/cottage-finder-isha/issues

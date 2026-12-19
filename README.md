@@ -27,4 +27,4 @@ It never signs in, never touches password/OTP/card/UPI fields, never presses Pay
 node scripts/build.mjs   # writes dist/cottage-finder-isha-<version>.zip
 ```
 
-Upload that zip in the Chrome Web Store Developer Dashboard. Privacy policy: [PRIVACY.md](PRIVACY.md) (needs a public URL before you submit).
+Upload that zip in the Chrome Web Store Developer Dashboard. Privacy policy URL for the store: https://github.com/karthik011192/cottage-finder-isha/blob/main/PRIVACY.md
