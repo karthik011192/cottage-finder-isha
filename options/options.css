@@ -119,7 +119,8 @@ input:focus, select:focus { outline: 2px solid rgba(124, 63, 40, 0.35); border-c
 
 .room-row { grid-template-columns: 1fr auto; align-items: center; }
 
-.room-row label { color: var(--ink); font-size: 15px; }
+.room-row label { color: var(--ink); font-size: 15px; display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.room-row label input { width: auto; flex: none; margin: 0; }
 
 .movers { display: flex; gap: 6px; }
 
