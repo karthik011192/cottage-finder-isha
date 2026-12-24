@@ -2,6 +2,8 @@
 
 Chrome extension (Manifest V3, plain JavaScript, no build step). Watches cottage availability on https://cottage.isha.in and fills your own saved guest details when you click. Not affiliated with Isha Foundation.
 
+![A desktop alert when a chosen cottage opens](store/screenshot-1-alert.png)
+
 ## What it does
 
 1. **Preferences:** pick exact dates or a date window, the cottages you'd accept (in priority order) or any cottage that fits all the adults, guests, and how often to check (5–30 minutes, default 10).
