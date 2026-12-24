@@ -259,7 +259,7 @@
     );
     const end = IshaStay.addDays(prefs.windowStart, prefs.windowDays - 1);
     if (!opening) {
-      const who = prefs.anyRoom ? "any cottage" : "your chosen cottages";
+      const who = prefs.anyRoom ? `any cottage that fits ${prefs.adults} ${prefs.adults === 1 ? "adult" : "adults"}` : "your chosen cottages";
       const nights = `${prefs.stayNights}-night stay`;
       const message = `No ${nights} is open for ${who} between ${IshaStay.isoToDmy(prefs.windowStart)} and ${IshaStay.isoToDmy(end)}.`;
       return resultShell(prefs, "unavailable", message, { match: null, refreshed: false, checkInDate: "", checkOutDate: "" });

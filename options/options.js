@@ -272,7 +272,7 @@ function refreshStayChrome() {
   const checkout = IshaStay.checkoutLabelFor(prefs.checkInTime);
   if (windowMode) {
     const end = prefs.windowStart ? IshaStay.addDays(prefs.windowStart, prefs.windowDays - 1) : "";
-    const who = prefs.anyRoom ? "Any cottage" : "Chosen cottages only";
+    const who = prefs.anyRoom ? `Any cottage for ${prefs.adults} adult${prefs.adults === 1 ? "" : "s"}` : "Chosen cottages only";
     staySummary.textContent = end
       ? `${prefs.windowDays} days, ${prefs.windowStart} through ${end}. ${prefs.stayNights} night${prefs.stayNights === 1 ? "" : "s"}. ${who}. Standard checkout is ${checkout}.`
       : `${prefs.windowDays}-day window. ${prefs.stayNights} night${prefs.stayNights === 1 ? "" : "s"}. ${who}.`;
@@ -283,7 +283,7 @@ function refreshStayChrome() {
       : "";
   }
   document.getElementById("room-help").textContent = prefs.anyRoom
-    ? "Any open cottage is accepted. Tick cottages only if you want those tried first."
+    ? "Any open cottage that fits all the adults is accepted. Tick cottages you want tried first, including smaller ones you would combine."
     : "Tick the cottages you will take, then move the best choice to the top. The watcher uses this order. Rate plans are the ones listed on the booking page on 8 Dec 2026.";
   showValidation(IshaStay.validatePreferences(prefs));
 }

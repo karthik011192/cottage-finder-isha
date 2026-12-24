@@ -4,7 +4,7 @@ Chrome extension (Manifest V3, plain JavaScript, no build step). Watches cottage
 
 ## What it does
 
-1. **Preferences:** pick exact dates or a date window, the cottages you'd accept (in priority order) or "any cottage", guests, and how often to check (5–30 minutes, default 10).
+1. **Preferences:** pick exact dates or a date window, the cottages you'd accept (in priority order) or any cottage that fits all the adults, guests, and how often to check (5–30 minutes, default 10).
 2. **Start watching:** a cottage.isha.in tab runs the page's own availability search on that schedule. When a chosen cottage is open you get a desktop notification, a chime, an `OPEN` badge, and the tab comes to the front.
 3. **Fill form (on click):** sets the dates, adds the top available choice to the cart, and fills guest fields that are on the page. You sign in, review and pay yourself.
 

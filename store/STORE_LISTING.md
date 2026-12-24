@@ -4,7 +4,7 @@ Copy each block into the matching field in the [Developer Dashboard](https://chr
 
 ## Package
 
-Upload `dist/cottage-finder-isha-1.1.0.zip` (make it with `npm run build`). A copy is in `~/project/extensions/zips/`.
+Upload `dist/cottage-finder-isha-1.1.1.zip` (make it with `npm run build`). A copy is in `~/project/extensions/zips/`.
 
 ## Store listing tab
 
