@@ -105,3 +105,9 @@ test("one saved guest leaves the second block empty", async () => {
   const r = await fill(guests.slice(0, 1));
   assert.equal(r.guests[1].firstName + r.guests[1].dateOfBirth + r.guests[1].email, "");
 });
+test("details missing from settings are named, not skipped silently", async () => {
+  const old = { firstName: "Ananya", lastName: "Rao", gender: "Female", phone: "9876543210", email: "a@example.com" };
+  const r = await fill([old]);
+  assert.match(r.message, /Guest 1: date of birth, Isha program; Guest 2: nobody saved yet/);
+  assert.doesNotMatch((await fill(guests)).message, /Not filled/);
+});

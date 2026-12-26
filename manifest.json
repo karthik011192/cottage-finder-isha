@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Cottage Finder for Isha Yoga Center (Unofficial)",
   "short_name": "Cottage Finder (Unofficial)",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Unofficial, not affiliated with Isha Foundation. Alerts you when a cottage at Isha Yoga Center opens; fills your details on click.",
   "minimum_chrome_version": "116",
   "action": {

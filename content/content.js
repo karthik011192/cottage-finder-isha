@@ -399,6 +399,7 @@
       if (element.tagName === "SELECT") setControl(element, action.value);
       else setNativeValue(element, action.value);
     }
+    plan.notes.missing = plan.missing;
     return plan.notes;
   }
 
@@ -428,6 +429,9 @@
         return resultShell(prefs, "error", overseas ? ISHA_SITE.messages.overseas : ISHA_SITE.messages.noForm);
       }
       const parts = ["Guest details that matched this page were filled."];
+      if (notes.missing.length) {
+        parts.push(`Not filled because they are not saved in the extension's settings: ${notes.missing.join("; ")}. Add them there, save, then press Fill form again.`);
+      }
       if (notes.includes("account-guest")) parts.push("Isha filled one guest from your account who is not in your saved list, so that guest was left alone.");
       if (document.querySelector(".guest-primary") && !document.querySelector(".guest-primary:checked")) {
         parts.push("Next, tick Is Primary Guest for the main guest, then press Fill form again to add the address.");
