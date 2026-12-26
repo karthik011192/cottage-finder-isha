@@ -1,6 +1,10 @@
 const GENDERS = ["", "Female", "Male", "Other", "Prefer not to say"];
 const ID_TYPES = ["", "Aadhaar", "Driving Licence", "Voter ID", "Passport", "OCI card", "Other"];
 
+const RELATIONSHIPS = ["", ...ISHA_SITE.relationships];
+const PROGRAMS = ["", ...ISHA_SITE.programs];
+const STATES = ["", ...ISHA_SITE.states];
+
 const form = document.querySelector("#prefs");
 const roomList = document.querySelector("#room-list");
 const guestList = document.querySelector("#guest-list");
@@ -164,7 +168,13 @@ function renderGuests(guests) {
       field(index, "phone", "Phone", guest.phone, "tel", "tel"),
       field(index, "email", "Email", guest.email, "email", "email"),
       selectField(index, "idType", "ID type", guest.idType, ID_TYPES),
-      field(index, "idNumber", "ID number", guest.idNumber, "text", "off")
+      field(index, "idNumber", "ID number", guest.idNumber, "text", "off"),
+      selectField(index, "program", "Isha program attended", guest.program, PROGRAMS),
+      selectField(index, "relationship", "Relationship to primary guest", guest.relationship, RELATIONSHIPS),
+      field(index, "address", "Address (primary guest)", guest.address, "text", "street-address"),
+      field(index, "city", "City (primary guest)", guest.city, "text", "address-level2"),
+      selectField(index, "state", "State (primary guest)", guest.state, STATES),
+      field(index, "pincode", "PIN code (primary guest)", guest.pincode, "text", "postal-code")
     );
     card.append(head, grid);
     guestList.append(card);

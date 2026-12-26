@@ -188,6 +188,16 @@ var ISHA_SITE = {
   },
   // Guessed on purpose. The post-login guest form is behind Isha SSO and was not visible on 2026-12-08.
   // Matching is by label, name, and autocomplete. Payment fields are refused even if a label is similar.
+  // Choices on the checkout page, copied 2026-12-26. Values are what the page expects.
+  relationships: ["Father", "Mother", "Wife", "Husband", "Sister", "Brother", "Son", "Daughter", "Other"],
+  programs: ["No", "Isha Kriya", "HathaYoga", "Inner Engineering", "Shoonya", "BSP", "Samyama"],
+  states: [
+    "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh",
+    "Dadra and Nagar Haveli", "Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir",
+    "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya",
+    "Mizoram", "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+    "Uttar Pradesh", "Uttarakhand", "West Bengal"
+  ],
   guestFieldPatterns: {
     email: {
       labels: [/e-?mail/i],
@@ -232,6 +242,42 @@ var ISHA_SITE = {
       types: [],
       autocomplete: ["sex"]
     },
+    relationship: {
+      labels: [],
+      names: [/^relationshipWithPrimary(?!-other)/i],
+      types: [],
+      autocomplete: []
+    },
+    program: {
+      labels: [],
+      names: [/^programAttended(?!-other)/i],
+      types: [],
+      autocomplete: []
+    },
+    address: {
+      labels: [/^address$/i],
+      names: [/^address\b/i],
+      types: [],
+      autocomplete: ["street-address"]
+    },
+    city: {
+      labels: [/^city$/i],
+      names: [/^city\b/i],
+      types: [],
+      autocomplete: ["address-level2"]
+    },
+    state: {
+      labels: [/^state$/i],
+      names: [/^state\b/i],
+      types: [],
+      autocomplete: ["address-level1"]
+    },
+    pincode: {
+      labels: [/^pin\s*code|^zip/i],
+      names: [/^pincode\b|^zip/i],
+      types: [],
+      autocomplete: ["postal-code"]
+    },
     idNumber: {
       labels: [/aadhaar|aadhar|id\s*number|passport\s*(no|number)|document\s*number|voter\s*id/i],
       names: [/aadhaar|aadhar|id[_-]?number|passport|document[_-]?no|voter/i],
@@ -259,6 +305,12 @@ var ISHA_SITE = {
     "birthDate",
     "age",
     "gender",
+    "relationship",
+    "program",
+    "address",
+    "city",
+    "state",
+    "pincode",
     "idNumber",
     "idType",
     "fullName"

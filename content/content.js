@@ -427,7 +427,13 @@
       if (notes.includes("no-guest-fields")) {
         return resultShell(prefs, "error", overseas ? ISHA_SITE.messages.overseas : ISHA_SITE.messages.noForm);
       }
-      const message = "Guest details that matched this page were filled. Review them, then continue and pay yourself.";
+      const parts = ["Guest details that matched this page were filled."];
+      if (notes.includes("account-guest")) parts.push("Isha filled one guest from your account who is not in your saved list, so that guest was left alone.");
+      if (document.querySelector(".guest-primary") && !document.querySelector(".guest-primary:checked")) {
+        parts.push("Next, tick Is Primary Guest for the main guest, then press Fill form again to add the address.");
+      }
+      parts.push("Purpose of visit and the terms are yours to choose. Review everything, then continue and pay yourself.");
+      const message = parts.join(" ");
       showIshaBanner([message]);
       return resultShell(prefs, "unavailable", message, { match: null, refreshed: false, filled: true });
     }

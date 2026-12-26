@@ -92,7 +92,7 @@ Alerts the user when a cottage they chose becomes available on the Isha Yoga Cen
 
 **Remote code:** No, I am not using remote code.
 
-**Data usage:** tick **Personally identifiable information** (names, ages, phone, email, ID numbers). Leave everything else unticked. Then tick all three certifications (not sold, not used for unrelated purposes, not used for creditworthiness).
+**Data usage:** tick **Personally identifiable information** (names, dates of birth, ages, phone, email, address, ID numbers). Leave everything else unticked. Then tick all three certifications (not sold, not used for unrelated purposes, not used for creditworthiness).
 
 **Privacy policy URL:** https://github.com/karthik011192/cottage-finder-isha/blob/main/PRIVACY.md
 
