@@ -213,6 +213,13 @@ var ISHA_SITE = {
       types: [],
       autocomplete: ["family-name"]
     },
+    // Checkout asks for this as a date box named dateOfBirth. Verified 2026-12-26.
+    birthDate: {
+      labels: [/date\s*of\s*birth|birth\s*date|\bdob\b/i],
+      names: [/date[_-]?of[_-]?birth|birth[_-]?date|\bdob\b/i],
+      types: [],
+      autocomplete: ["bday"]
+    },
     age: {
       labels: [/\bage\b/i],
       names: [/\bage\b/i],
@@ -249,6 +256,7 @@ var ISHA_SITE = {
     "phone",
     "firstName",
     "lastName",
+    "birthDate",
     "age",
     "gender",
     "idNumber",

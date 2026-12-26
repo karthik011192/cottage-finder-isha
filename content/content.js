@@ -427,7 +427,7 @@
       if (notes.includes("no-guest-fields")) {
         return resultShell(prefs, "error", overseas ? ISHA_SITE.messages.overseas : ISHA_SITE.messages.noForm);
       }
-      const message = "Guest details that matched this page were filled. Review them, then sign in and pay yourself.";
+      const message = "Guest details that matched this page were filled. Review them, then continue and pay yourself.";
       showIshaBanner([message]);
       return resultShell(prefs, "unavailable", message, { match: null, refreshed: false, filled: true });
     }

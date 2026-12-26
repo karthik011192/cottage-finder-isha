@@ -158,6 +158,7 @@ function renderGuests(guests) {
     grid.append(
       field(index, "firstName", "First name", guest.firstName, "text", "given-name"),
       field(index, "lastName", "Last name", guest.lastName, "text", "family-name"),
+      field(index, "birthDate", "Date of birth", guest.birthDate, "date", "bday"),
       field(index, "age", "Age", guest.age, "number", "off"),
       selectField(index, "gender", "Gender", guest.gender, GENDERS),
       field(index, "phone", "Phone", guest.phone, "tel", "tel"),
@@ -179,6 +180,10 @@ function field(index, name, labelText, value, type, autocomplete) {
   input.type = type;
   input.value = value || "";
   input.autocomplete = autocomplete;
+  if (name === "birthDate") {
+    input.min = "1900-01-01";
+    input.max = new Date().toISOString().slice(0, 10);
+  }
   if (name === "age") {
     input.min = "0";
     input.max = "120";

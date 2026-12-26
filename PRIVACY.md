@@ -6,7 +6,7 @@ This extension is not affiliated with, endorsed by, or connected to Isha Foundat
 
 ## What it stores
 
-What you type into its preferences: stay dates or a date window, cottage choices, number of adults and children, and guest details (first and last name, age, gender, phone, email, ID type and ID number). It also keeps the result of its last availability check.
+What you type into its preferences: stay dates or a date window, cottage choices, number of adults and children, and guest details (first and last name, date of birth, age, gender, phone, email, ID type and ID number). It also keeps the result of its last availability check.
 
 All of this is saved with Chrome's `storage.local`, on your own computer. It is not synced, and it is never sent to the developer or to any other server.
 
