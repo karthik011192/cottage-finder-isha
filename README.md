@@ -12,6 +12,12 @@ Chrome extension (Manifest V3, plain JavaScript, no build step). Watches cottage
 
 It never signs in, never touches password/OTP/card/UPI fields, never presses Pay or confirm, and pauses watching while a room is in your cart.
 
+## Install
+
+**From the Chrome Web Store:** [Add Cottage Finder to Chrome](https://chromewebstore.google.com/detail/cottage-finder-for-isha-y/eaaflmacjahckongopkehficofcomkpk).
+
+**From source:** download this repository, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the folder.
+
 ## Files
 
 | Path | What |
